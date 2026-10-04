@@ -3,6 +3,8 @@ import { Share2, Copy, Check, ChevronDown, MessageCircle, Mail, UserPlus, ArrowL
 import toast from 'react-hot-toast'
 import { trackShareOpened, trackShareCompleted, trackShareMethodSelected } from '../lib/analytics'
 import InviteMembersModal from './InviteMembersModal'
+import { useAuthStore } from '../store/authStore'
+import { buildShareUrl } from '../utils/shareAttribution'
 
 export default function ShareButton({
   type = 'event', // 'event' or 'group'
@@ -24,6 +26,11 @@ export default function ShareButton({
   const [showEmbedPanel, setShowEmbedPanel] = useState(false)
   const [embedCopied, setEmbedCopied] = useState(false)
   const dropdownRef = useRef(null)
+  const user = useAuthStore((state) => state.user)
+  const sharerId = user?.userId || user?.id
+
+  // Tag share links so signups/joins can be credited to the channel and sharer
+  const taggedUrl = (source) => buildShareUrl(url, { source, type, itemId, ref: sharerId })
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -44,7 +51,7 @@ export default function ShareButton({
   }
 
   const getEmbedSnippet = () => {
-    const embedUrl = `${window.location.origin}/events/${itemId}/embed`
+    const embedUrl = buildShareUrl(`${window.location.origin}/events/${itemId}/embed`, { ref: sharerId })
     return `<iframe src="${embedUrl}" width="100%" height="380" frameborder="0" style="border-radius:12px;border:1px solid #e5e7eb;max-width:360px;display:block"></iframe>`
   }
 
@@ -61,7 +68,7 @@ export default function ShareButton({
 
   const copyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(taggedUrl('copy_link'))
       setCopied(true)
       trackShareMethodSelected(type, 'copy_link', url)
       toast.success('Link copied to clipboard!')
@@ -77,7 +84,7 @@ export default function ShareButton({
 
   const shareViaWhatsApp = () => {
     trackShareMethodSelected(type, 'whatsapp', url)
-    const text = encodeURIComponent(`${title}\n\n${description}\n\n${url}`)
+    const text = encodeURIComponent(`${title}\n\n${description}\n\n${taggedUrl('whatsapp')}`)
     window.open(`https://wa.me/?text=${text}`, '_blank')
     setIsOpen(false)
   }
@@ -85,7 +92,7 @@ export default function ShareButton({
   const shareViaEmail = () => {
     trackShareMethodSelected(type, 'email', url)
     const subject = encodeURIComponent(title)
-    const body = encodeURIComponent(`${description}\n\n${url}`)
+    const body = encodeURIComponent(`${description}\n\n${taggedUrl('email')}`)
     window.location.href = `mailto:?subject=${subject}&body=${body}`
     setIsOpen(false)
   }
