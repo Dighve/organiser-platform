@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { eventsAPI } from '../lib/api'
 import { format } from 'date-fns'
 import { MapPin, Calendar, Users, Mountain, Clock } from 'lucide-react'
+import { buildShareUrl } from '../utils/shareAttribution'
 
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&h=400&fit=crop'
 
@@ -18,7 +19,11 @@ export default function EventEmbedPage() {
 
   const event = data?.data
 
-  const joinUrl = `${window.location.origin}/events/${id}?action=join`
+  // Links out of the iframe carry embed attribution; ref is the sharer id from the embed snippet
+  const embedRef = new URLSearchParams(window.location.search).get('ref')
+  const tagEmbedLink = (link) =>
+    buildShareUrl(link, { source: 'embed', medium: 'embed', type: 'event', itemId: id, ref: embedRef })
+  const joinUrl = tagEmbedLink(`${window.location.origin}/events/${id}?action=join`)
 
   if (isLoading) {
     return (
@@ -41,7 +46,7 @@ export default function EventEmbedPage() {
   const spotsLeft = event.maxParticipants != null
     ? Math.max(0, event.maxParticipants - (event.currentParticipants || 0))
     : null
-  const eventPageUrl = `${window.location.origin}/events/${id}`
+  const eventPageUrl = tagEmbedLink(`${window.location.origin}/events/${id}`)
   const shortDescription = event.description
     ? event.description.replace(/[#*_>`[\]]/g, '').trim().slice(0, 120) + (event.description.length > 120 ? '…' : '')
     : null

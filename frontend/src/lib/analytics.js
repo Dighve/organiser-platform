@@ -1,4 +1,5 @@
 import mixpanel from 'mixpanel-browser'
+import { getAttributionProps } from '../utils/shareAttribution'
 
 const TOKEN = import.meta.env.VITE_MIXPANEL_TOKEN
 let initialized = false
@@ -128,8 +129,20 @@ export const trackMagicLinkVerified = () =>
 export const trackGoogleAuthCompleted = () =>
   track('Google Auth Completed')
 
-export const trackLoginCompleted = (method, isNewUser = false) =>
-  track('Login Completed', { method, is_new_user: isNewUser })
+export const trackLoginCompleted = (method, isNewUser = false) => {
+  const attribution = getAttributionProps()
+  track('Login Completed', { method, is_new_user: isNewUser, ...attribution })
+  if (isNewUser && initialized && Object.keys(attribution).length) {
+    try {
+      // Who/what brought this user in — kept on the profile for signup cohorts
+      mixpanel.people.set_once(
+        Object.fromEntries(Object.entries(attribution).map(([key, value]) => [`signup_${key}`, value]))
+      )
+    } catch {
+      // silent fail
+    }
+  }
+}
 
 export const trackLogout = () =>
   track('Logout')
@@ -163,6 +176,7 @@ export const trackJoinEventCompleted = (eventId, eventTitle, guestCount) => {
     event_id: String(eventId),
     event_title: eventTitle,
     guest_count: guestCount,
+    ...getAttributionProps(),
   })
   if (initialized) {
     try {

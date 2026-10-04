@@ -8,6 +8,7 @@ import { X } from 'lucide-react'
 import App from './App'
 import './index.css'
 import { initAnalytics, trackPWAInstallPromptShown, trackPWAInstalled } from './lib/analytics'
+import { captureAttribution } from './utils/shareAttribution'
 import './lib/tokenRefreshService' // activates proactive token refresh on startup
 
 // Google OAuth Client ID - Public value (not a secret, safe to commit)
@@ -20,6 +21,8 @@ if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
 
 // Initialise Mixpanel as early as possible
 initAnalytics()
+// Remember ref/UTM params from shared links so later signups/joins are attributed
+captureAttribution()
 
 // PWA install tracking
 window.addEventListener('beforeinstallprompt', () => {
