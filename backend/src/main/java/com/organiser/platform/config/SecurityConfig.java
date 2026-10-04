@@ -61,6 +61,11 @@ public class SecurityConfig {
                                 new AntPathRequestMatcher("/api/v1/groups/*/reviews", "GET")
                         ).permitAll()
                         
+                        // Public sitemap (proxied to /sitemap.xml by the Netlify edge function)
+                        .requestMatchers(
+                                new AntPathRequestMatcher("/api/v1/public/sitemap.xml", "GET")
+                        ).permitAll()
+
                         // Public READ-ONLY endpoints for events
                         .requestMatchers(
                                 new AntPathRequestMatcher("/api/v1/events/public", "GET"),
