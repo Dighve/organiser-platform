@@ -39,7 +39,7 @@ public class WebPushService {
     @Value("${push-vapid.private:}")
     private String vapidPrivateKey;
 
-    @Value("${push-vapid.subject:mailto:support@outmeets.com}")
+    @Value("${push-vapid.subject:mailto:support@joinzo.co.uk}")
     private String vapidSubject;
 
     @Value("${app.frontend-url:http://localhost:3000}")

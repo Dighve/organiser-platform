@@ -206,7 +206,7 @@ export default function SettingsPage() {
                 <Shield className="h-5 w-5 text-amber-700 mt-0.5" />
                 <div>
                   <p className="font-semibold text-amber-800">You must transfer ownership before deleting.</p>
-                  <p className="text-sm text-amber-700">Transfer your organiser role for these groups, or email support@outmeets.com for help.</p>
+                  <p className="text-sm text-amber-700">Transfer your organiser role for these groups, or email support@joinzo.co.uk for help.</p>
                   <p className="text-sm text-amber-700 mt-1">If you are hosting any upcoming events, change the host to another member before deletion.</p>
                 </div>
               </div>

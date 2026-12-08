@@ -162,7 +162,7 @@ jobs:
     needs: [build-backend, build-frontend]
     environment:
       name: production
-      url: https://www.outmeets.com
+      url: https://www.joinzo.co.uk
 
     steps:
       - name: Download frontend artifact
@@ -203,7 +203,7 @@ jobs:
 
       - name: Check frontend
         run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://www.outmeets.com)
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://www.joinzo.co.uk)
           if [ "$STATUS" -eq 200 ]; then
             echo "✅ Frontend healthy"
           else
@@ -217,4 +217,4 @@ jobs:
           echo "Deployed by: ${{ github.actor }}"
           echo "Commit: ${{ github.sha }}"
           echo "Backend: https://organiser-platform.onrender.com"
-          echo "Frontend: https://www.outmeets.com"
+          echo "Frontend: https://www.joinzo.co.uk"

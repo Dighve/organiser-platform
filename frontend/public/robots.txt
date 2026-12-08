@@ -11,4 +11,4 @@ Disallow: /groups/create
 Disallow: /groups/*/transfer
 Disallow: /auth/
 
-Sitemap: https://www.outmeets.com/sitemap.xml
+Sitemap: https://www.joinzo.co.uk/sitemap.xml
