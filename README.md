@@ -1,5 +1,8 @@
 # 🏔️ OutMeets
 
+
+
+
 **A modern, vibrant event management platform for outdoor activities and community building.**
 
 OutMeets is a beautiful web application designed for organizing and discovering outdoor activities like hiking, running, climbing, and swimming. Built with modern technologies and a stunning Meetup-inspired UI.
