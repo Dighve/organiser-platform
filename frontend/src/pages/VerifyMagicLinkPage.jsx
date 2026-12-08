@@ -68,7 +68,7 @@ export default function VerifyMagicLinkPage() {
       setTimeout(() => {
         let redirectTo = finalRedirect || '/'
         
-        // Extract pathname from absolute URL if needed (e.g., https://www.outmeets.com/events/6 -> /events/6)
+        // Extract pathname from absolute URL if needed (e.g., https://www.joinzo.co.uk/events/6 -> /events/6)
         try {
           const url = new URL(redirectTo, window.location.origin)
           redirectTo = url.pathname + url.search + url.hash

@@ -17,7 +17,7 @@ function isCrawlerRequest(userAgent) {
 async function injectMetaTags(context, { title, description, url, image, schema }) {
   const htmlResponse = await context.next();
   let html = await htmlResponse.text();
-  const safeImage = image || 'https://www.outmeets.com/og-image.jpg';
+  const safeImage = image || 'https://www.joinzo.co.uk/og-image.jpg';
 
   html = html
     .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
@@ -62,8 +62,8 @@ async function handleEventPage(request, context, eventId) {
       ? (event.description.length > 160 ? event.description.substring(0, 160) + '...' : event.description)
       : `Join this hiking event on ${new Date(event.eventDate).toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
 
-    const eventUrl = `https://www.outmeets.com/events/${eventId}`;
-    const image = event.imageUrl || 'https://www.outmeets.com/og-image.jpg';
+    const eventUrl = `https://www.joinzo.co.uk/events/${eventId}`;
+    const image = event.imageUrl || 'https://www.joinzo.co.uk/og-image.jpg';
 
     const schema = {
       '@context': 'https://schema.org',
@@ -83,7 +83,7 @@ async function handleEventPage(request, context, eventId) {
       'organizer': {
         '@type': 'Organization',
         'name': 'OutMeets',
-        'url': 'https://www.outmeets.com',
+        'url': 'https://www.joinzo.co.uk',
       },
       ...(event.price > 0 ? {
         'offers': {
@@ -224,7 +224,7 @@ const LONDON_DAY_HIKES_SCHEMA = {
   '@type': 'WebPage',
   'name': 'Day Hikes from London | OutMeets',
   'description': 'Find and join organised day hikes from London with local hiking groups. Explore the Surrey Hills, Chilterns, South Downs and more. All abilities welcome.',
-  'url': 'https://www.outmeets.com/london/day-hikes',
+  'url': 'https://www.joinzo.co.uk/london/day-hikes',
   'about': {
     '@type': 'SportsEvent',
     'name': 'Day Hikes from London',
@@ -241,8 +241,8 @@ const LONDON_DAY_HIKES_SCHEMA = {
   'breadcrumb': {
     '@type': 'BreadcrumbList',
     'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://www.outmeets.com/' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Day Hikes from London', 'item': 'https://www.outmeets.com/london/day-hikes' },
+      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://www.joinzo.co.uk/' },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Day Hikes from London', 'item': 'https://www.joinzo.co.uk/london/day-hikes' },
     ],
   },
 };
@@ -267,7 +267,7 @@ export default async (request, context) => {
     return injectMetaTags(context, {
       title: 'Hiking Difficulty Grades Explained | OutMeets',
       description: 'Understand hiking difficulty grades: Beginner, Intermediate, Advanced, Expert. Learn trail characteristics and what equipment to bring for day hikes from London.',
-      url: 'https://www.outmeets.com/hiking-grade-faq',
+      url: 'https://www.joinzo.co.uk/hiking-grade-faq',
       schema: HIKING_GRADE_FAQ_SCHEMA,
     });
   }
@@ -277,7 +277,7 @@ export default async (request, context) => {
     return injectMetaTags(context, {
       title: 'Hiking Pace Guide — Leisurely to Brisk | OutMeets',
       description: 'Understand hiking pace levels used in OutMeets events: Leisurely, Steady, and Brisk. Find the right pace for your fitness level on day hikes from London.',
-      url: 'https://www.outmeets.com/pace-faq',
+      url: 'https://www.joinzo.co.uk/pace-faq',
       schema: PACE_FAQ_SCHEMA,
     });
   }
@@ -287,7 +287,7 @@ export default async (request, context) => {
     return injectMetaTags(context, {
       title: 'Day Hikes from London | Join Hiking Groups | OutMeets',
       description: 'Discover and join organised day hikes from London with local hiking groups. Surrey Hills, Chilterns, South Downs and more. All abilities welcome on OutMeets.',
-      url: 'https://www.outmeets.com/london/day-hikes',
+      url: 'https://www.joinzo.co.uk/london/day-hikes',
       schema: LONDON_DAY_HIKES_SCHEMA,
     });
   }

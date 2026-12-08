@@ -81,7 +81,7 @@ export const generateICSFile = (calendarData) => {
     `DTEND:${formatDateForCalendar(endTime)}`,
     `DTSTAMP:${formatDateForCalendar(new Date())}`,
     `ORGANIZER:CN=${organiserName}`,
-    `UID:${Date.now()}@outmeets.com`,
+    `UID:${Date.now()}@joinzo.co.uk`,
     `SUMMARY:${title}`,
     `DESCRIPTION:${description.replace(/\n/g, '\\n')}`,
     location ? `LOCATION:${location}` : '',

@@ -202,7 +202,7 @@ public class MemberService {
 
         // Block if organiser of any group
         if (groupService.isOrganiserOfAnyGroup(memberId)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "You are an organiser. Please transfer ownership via support@outmeets.com before deleting your profile.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "You are an organiser. Please transfer ownership via support@joinzo.co.uk before deleting your profile.");
         }
 
         // Block if host of upcoming events

@@ -463,7 +463,7 @@ export default function Layout() {
 
             {/* Links */}
             <nav className="flex items-center gap-8 text-sm">
-              <a href="mailto:support@outmeets.com" className="hover:text-white transition-colors">support@outmeets.com</a>
+              <a href="mailto:support@joinzo.co.uk" className="hover:text-white transition-colors">support@joinzo.co.uk</a>
             </nav>
 
             {/* Copyright */}
