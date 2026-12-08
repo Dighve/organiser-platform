@@ -27,14 +27,14 @@ services:
       
       # Frontend URL (update after deploying frontend to Netlify)
       - key: FRONTEND_URL
-        value: https://www.outmeets.com
+        value: https://www.joinzo.co.uk
       
       # Email Configuration (Resend API)
       - key: RESEND_API_KEY
         sync: false  # Set manually in Render dashboard
       
       - key: EMAIL_FROM
-        value: no-reply@outmeets.com
+        value: no-reply@joinzo.co.uk
       
       # Cloudinary Configuration (set manually in Render dashboard)
       - key: CLOUDINARY_CLOUD_NAME

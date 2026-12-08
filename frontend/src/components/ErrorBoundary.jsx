@@ -128,8 +128,8 @@ class ErrorBoundary extends React.Component {
               {/* Help Text */}
               <p className="text-sm text-gray-500 mt-6">
                 If this problem persists, please contact support at{' '}
-                <a href="mailto:support@outmeets.com" className="text-purple-600 hover:underline">
-                  support@outmeets.com
+                <a href="mailto:support@joinzo.co.uk" className="text-purple-600 hover:underline">
+                  support@joinzo.co.uk
                 </a>
               </p>
             </div>

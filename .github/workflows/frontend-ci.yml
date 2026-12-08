@@ -188,7 +188,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment:
       name: production
-      url: https://www.outmeets.com
+      url: https://www.joinzo.co.uk
     steps:
       - name: Download build artifacts
         uses: actions/download-artifact@v4

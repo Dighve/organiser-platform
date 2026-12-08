@@ -1332,7 +1332,7 @@ public class EventService {
                 .organiserName(event.getGroup().getPrimaryOrganiser().getDisplayName() != null 
                     ? event.getGroup().getPrimaryOrganiser().getDisplayName() 
                     : event.getGroup().getPrimaryOrganiser().getEmail())
-                .eventUrl("https://www.outmeets.com/events/" + eventId)
+                .eventUrl("https://www.joinzo.co.uk/events/" + eventId)
                 .build();
     }
 

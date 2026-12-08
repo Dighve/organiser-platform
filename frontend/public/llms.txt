@@ -31,13 +31,13 @@ OutMeets connects hikers in and around London with organised group hiking events
 
 ## Key pages
 
-- https://www.outmeets.com/ — Homepage and event discovery
-- https://www.outmeets.com/london/day-hikes — Day hikes from London guide
-- https://www.outmeets.com/events — Browse all upcoming hikes
-- https://www.outmeets.com/groups — Browse hiking groups
-- https://www.outmeets.com/hiking-grade-faq — Hiking difficulty grade guide
-- https://www.outmeets.com/pace-faq — Hiking pace level guide
+- https://www.joinzo.co.uk/ — Homepage and event discovery
+- https://www.joinzo.co.uk/london/day-hikes — Day hikes from London guide
+- https://www.joinzo.co.uk/events — Browse all upcoming hikes
+- https://www.joinzo.co.uk/groups — Browse hiking groups
+- https://www.joinzo.co.uk/hiking-grade-faq — Hiking difficulty grade guide
+- https://www.joinzo.co.uk/pace-faq — Hiking pace level guide
 
 ## Contact
 
-Website: https://www.outmeets.com
+Website: https://www.joinzo.co.uk
