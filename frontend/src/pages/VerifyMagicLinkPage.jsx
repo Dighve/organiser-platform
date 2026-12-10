@@ -125,7 +125,7 @@ export default function VerifyMagicLinkPage() {
             </p>
             <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl border border-green-100">
               <p className="text-sm text-gray-600">
-                {savedReturnUrl ? '🎉 You\'ll be automatically joined to the event!' : '✨ Welcome to OutMeets!'}
+                {savedReturnUrl ? '🎉 You\'ll be automatically joined to the event!' : '✨ Welcome to Joinzo!'}
               </p>
             </div>
           </div>

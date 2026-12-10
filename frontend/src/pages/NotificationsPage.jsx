@@ -73,7 +73,7 @@ function PushNotificationStatus() {
         <div className="min-w-0">
           <p className="font-semibold text-amber-900 text-sm">Notifications are blocked</p>
           <p className="text-xs text-amber-700 mt-0.5">
-            To receive alerts, go to your device <strong>Settings → Apps → OutMeets (or your browser) → Notifications</strong> and allow notifications, then come back here.
+            To receive alerts, go to your device <strong>Settings → Apps → Joinzo (or your browser) → Notifications</strong> and allow notifications, then come back here.
           </p>
         </div>
       </div>

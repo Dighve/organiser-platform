@@ -281,8 +281,8 @@ export default function HomePage() {
         <div className="text-center">
           <div className="w-20 h-20 mx-auto mb-4">
             <img 
-              src="/favicon1.svg" 
-              alt="OutMeets" 
+              src="/favicon1.svg"
+              alt="Joinzo"
               className="w-full h-full object-contain drop-shadow-2xl animate-pulse"
             />
           </div>

@@ -135,7 +135,7 @@ export default function MemberDetailPage() {
             {/* ========== MEMBER INFO ========== */}
             <div className="text-center mb-8">
               <h1 className="text-4xl font-extrabold text-gray-900 mb-2">
-                {member.displayName || 'OutMeets Member'}
+                {member.displayName || 'Joinzo Member'}
               </h1>
               {member.hasOrganiserRole && (
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-100 to-pink-100 rounded-full border border-orange-200 mb-3">

@@ -46,9 +46,9 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data.json();
   } catch (e) {
-    data = { title: 'OutMeets', body: event.data.text() };
+    data = { title: 'Joinzo', body: event.data.text() };
   }
-  const title = data.title || 'OutMeets';
+  const title = data.title || 'Joinzo';
   const body = data.body || '';
   const url = data.url || '/';
   event.waitUntil(
@@ -71,7 +71,7 @@ self.addEventListener('notificationclick', (event) => {
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
-      // Try to find an existing OutMeets tab and navigate it
+      // Try to find an existing Joinzo tab and navigate it
       for (const client of windowClients) {
         try {
           const clientUrl = new URL(client.url);

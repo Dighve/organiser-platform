@@ -62,7 +62,7 @@ export function initAnalytics() {
     is_pwa: platform === 'pwa',
     os: detectOS(),
     browser: detectBrowser(),
-    app_name: 'OutMeets',
+    app_name: 'Joinzo',
   })
 
   console.log('[Analytics] ✅ Mixpanel initialized successfully')

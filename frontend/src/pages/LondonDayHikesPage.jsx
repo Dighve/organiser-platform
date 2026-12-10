@@ -90,14 +90,14 @@ export default function LondonDayHikesPage() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14 sm:space-y-20">
 
-        {/* What is OutMeets */}
+        {/* What is Joinzo */}
         <section>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">
             Hiking groups for day hikes from London
           </h2>
           <div className="prose prose-gray max-w-none text-gray-600 space-y-4 text-base sm:text-lg">
             <p>
-              OutMeets is a platform for finding and joining organised day hikes from London.
+              Joinzo is a platform for finding and joining organised day hikes from London.
               Local hiking groups post upcoming events — you browse by date, difficulty, and destination,
               then join the ones that suit you.
             </p>

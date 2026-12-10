@@ -55,15 +55,15 @@ export default function WelcomeScreen({ onDiscoverClick }) {
         <div className="md:hidden flex justify-center mb-4">
           <div className="relative w-64 h-64">
             <img 
-              src="/favicon1.svg" 
-              alt="OutMeets" 
+              src="/favicon1.svg"
+              alt="Joinzo"
               className="w-full h-full object-contain drop-shadow-2xl"
             />
           </div>
         </div>
         <div className="md:hidden text-center mb-3">
           <h1 className="text-5xl font-extrabold text-white drop-shadow-2xl">
-            OutMeets
+            Joinzo
           </h1>
           <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 bg-white/15 backdrop-blur-sm rounded-full text-white/95 font-semibold text-sm border border-white/25">
             <span>Find your people</span>
@@ -83,8 +83,8 @@ export default function WelcomeScreen({ onDiscoverClick }) {
         <div className="hidden md:flex justify-center mb-6">
           <div className="relative w-32 h-32 md:w-32 md:h-32">
             <img 
-              src="/favicon1.svg" 
-              alt="OutMeets" 
+              src="/favicon1.svg"
+              alt="Joinzo"
               className="w-full h-full object-contain drop-shadow-2xl"
             />
           </div>
@@ -93,7 +93,7 @@ export default function WelcomeScreen({ onDiscoverClick }) {
         {/* Desktop: Brand Name + Tagline */}
         <div className="hidden md:block text-center mb-5 sm:mb-6">
           <h1 className="text-5xl sm:text-5xl md:text-6xl font-extrabold text-white mb-3 drop-shadow-2xl">
-            OutMeets
+            Joinzo
           </h1>
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 bg-white/15 backdrop-blur-sm rounded-full text-white/95 font-semibold text-sm sm:text-sm border border-white/25">
             <span>Find your people</span>

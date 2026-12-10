@@ -131,7 +131,7 @@ export default function InvitePage() {
               You're invited!
             </h1>
             <p className="text-white/90 text-lg">
-              You've been selected to become an OutMeets Organiser
+              You've been selected to become a Joinzo Organiser
             </p>
           </div>
 
@@ -180,7 +180,7 @@ export default function InvitePage() {
             </button>
 
             <p className="mt-4 text-center text-xs text-gray-400">
-              By accepting, you agree to OutMeets' terms for organisers.
+              By accepting, you agree to Joinzo's terms for organisers.
             </p>
           </div>
         </div>
