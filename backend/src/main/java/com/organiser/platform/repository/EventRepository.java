@@ -127,4 +127,9 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     Long countByOrganiserId(@Param("organiserId") Long organiserId);
 
     boolean existsByHostMemberIdAndEventDateAfter(Long hostMemberId, Instant dateTime);
+
+    // Sitemap: id + last-modified of every published event in a public, active group
+    @Query("SELECT e.id, e.updatedAt FROM Event e WHERE e.status = 'PUBLISHED' " +
+           "AND e.group.isPublic = true AND e.group.active = true ORDER BY e.eventDate DESC")
+    List<Object[]> findSitemapEntries();
 }
