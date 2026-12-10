@@ -127,7 +127,7 @@ async function buildFlyer(event, formatKey) {
   ctx.textAlign = 'center'
   ctx.fillStyle = '#ffffff'
   ctx.font = `bold ${isStory ? 58 : 50}px Arial, sans-serif`
-  ctx.fillText('OutMeets', width / 2, HEADER_H * 0.58)
+  ctx.fillText('Joinzo', width / 2, HEADER_H * 0.58)
   ctx.font = `${isStory ? 28 : 25}px Arial, sans-serif`
   ctx.fillStyle = 'rgba(255,255,255,0.78)'
   ctx.fillText('Connect through outdoor adventures', width / 2, HEADER_H * 0.84)
@@ -261,7 +261,7 @@ export default function EventFlyerModal({ isOpen, onClose, event }) {
     canvasCache.current[flyerFormat] || buildFlyer(event, flyerFormat)
 
   const filename = () =>
-    `outmeets-${(event?.title || 'event').replace(/\s+/g, '-').toLowerCase()}-${flyerFormat}.png`
+    `joinzo-${(event?.title || 'event').replace(/\s+/g, '-').toLowerCase()}-${flyerFormat}.png`
 
   const handleShare = async () => {
     setIsSharing(true)
@@ -276,7 +276,7 @@ export default function EventFlyerModal({ isOpen, onClose, event }) {
         await navigator.share({
           files: [file],
           title: event?.title || 'Check out this event!',
-          text:  `Join me at "${event?.title}" on OutMeets! joinzo.co.uk`,
+          text:  `Join me at "${event?.title}" on Joinzo! joinzo.co.uk`,
         })
         // no toast needed — native share sheet gives feedback
       } else {

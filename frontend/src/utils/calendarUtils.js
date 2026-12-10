@@ -73,7 +73,7 @@ export const generateICSFile = (calendarData) => {
   const icsContent = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//OutMeets//Hiking Events//EN',
+    'PRODID:-//Joinzo//Hiking Events//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

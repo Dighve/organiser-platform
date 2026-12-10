@@ -153,13 +153,13 @@ export default function Layout() {
                 {/* Modern Logo with text */}
                 <div className="flex items-center gap-3">
                   <div className="relative w-10 h-10 md:w-11 md:h-11">
-                    <img 
-                      src="/favicon1.svg" 
-                      alt="OutMeets" 
+                    <img
+                      src="/favicon1.svg"
+                      alt="Joinzo"
                       className="w-full h-full object-contain drop-shadow-lg"
                     />
                   </div>
-                  <span className="text-2xl font-extrabold text-white drop-shadow-md hidden sm:block">OutMeets</span>
+                  <span className="text-2xl font-extrabold text-white drop-shadow-md hidden sm:block">Joinzo</span>
                 </div>
               </Link>
             </div>
@@ -454,9 +454,9 @@ export default function Layout() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             {/* Logo + tagline */}
             <div className="flex items-center gap-3">
-              <img src="/favicon1.svg" alt="OutMeets" className="w-8 h-8 opacity-90" />
+              <img src="/favicon1.svg" alt="Joinzo" className="w-8 h-8 opacity-90" />
               <div>
-                <span className="text-white font-bold text-lg">OutMeets</span>
+                <span className="text-white font-bold text-lg">Joinzo</span>
                 <p className="text-xs text-gray-500 mt-0.5">Connecting outdoor communities</p>
               </div>
             </div>
@@ -467,7 +467,7 @@ export default function Layout() {
             </nav>
 
             {/* Copyright */}
-            <p className="text-xs text-gray-600">© 2026 OutMeets. All rights reserved.</p>
+            <p className="text-xs text-gray-600">© 2026 Joinzo. All rights reserved.</p>
           </div>
         </div>
       </footer>

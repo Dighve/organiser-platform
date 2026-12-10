@@ -152,7 +152,7 @@ public class AdminService {
             .member(targetMember)
             .notificationType(Notification.NotificationType.ORGANISER_INVITATION)
             .title("You've been invited to become an Organiser!")
-            .message("An admin has invited you to become an organiser on OutMeets. Review and accept the organiser agreement to get started.")
+            .message("An admin has invited you to become an organiser on Joinzo. Review and accept the organiser agreement to get started.")
             .isRead(false)
             .build();
         

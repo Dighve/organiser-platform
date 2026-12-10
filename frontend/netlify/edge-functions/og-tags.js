@@ -82,7 +82,7 @@ async function handleEventPage(request, context, eventId) {
       'image': image,
       'organizer': {
         '@type': 'Organization',
-        'name': 'OutMeets',
+        'name': 'Joinzo',
         'url': 'https://www.joinzo.co.uk',
       },
       ...(event.price > 0 ? {
@@ -99,7 +99,7 @@ async function handleEventPage(request, context, eventId) {
     const htmlResponse = await context.next();
     let html = await htmlResponse.text();
 
-    const title = escapeHtml(event.title ? `${event.title} | OutMeets` : 'OutMeets');
+    const title = escapeHtml(event.title ? `${event.title} | Joinzo` : 'Joinzo');
     const description = escapeHtml(rawDescription);
 
     html = html
@@ -222,7 +222,7 @@ const PACE_FAQ_SCHEMA = {
 const LONDON_DAY_HIKES_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  'name': 'Day Hikes from London | OutMeets',
+  'name': 'Day Hikes from London | Joinzo',
   'description': 'Find and join organised day hikes from London with local hiking groups. Explore the Surrey Hills, Chilterns, South Downs and more. All abilities welcome.',
   'url': 'https://www.joinzo.co.uk/london/day-hikes',
   'about': {
@@ -265,7 +265,7 @@ export default async (request, context) => {
   // Hiking grade FAQ page
   if (pathname === '/hiking-grade-faq') {
     return injectMetaTags(context, {
-      title: 'Hiking Difficulty Grades Explained | OutMeets',
+      title: 'Hiking Difficulty Grades Explained | Joinzo',
       description: 'Understand hiking difficulty grades: Beginner, Intermediate, Advanced, Expert. Learn trail characteristics and what equipment to bring for day hikes from London.',
       url: 'https://www.joinzo.co.uk/hiking-grade-faq',
       schema: HIKING_GRADE_FAQ_SCHEMA,
@@ -275,8 +275,8 @@ export default async (request, context) => {
   // Pace FAQ page
   if (pathname === '/pace-faq') {
     return injectMetaTags(context, {
-      title: 'Hiking Pace Guide — Leisurely to Brisk | OutMeets',
-      description: 'Understand hiking pace levels used in OutMeets events: Leisurely, Steady, and Brisk. Find the right pace for your fitness level on day hikes from London.',
+      title: 'Hiking Pace Guide — Leisurely to Brisk | Joinzo',
+      description: 'Understand hiking pace levels used in Joinzo events: Leisurely, Steady, and Brisk. Find the right pace for your fitness level on day hikes from London.',
       url: 'https://www.joinzo.co.uk/pace-faq',
       schema: PACE_FAQ_SCHEMA,
     });
@@ -285,8 +285,8 @@ export default async (request, context) => {
   // London day hikes landing page
   if (pathname === '/london/day-hikes') {
     return injectMetaTags(context, {
-      title: 'Day Hikes from London | Join Hiking Groups | OutMeets',
-      description: 'Discover and join organised day hikes from London with local hiking groups. Surrey Hills, Chilterns, South Downs and more. All abilities welcome on OutMeets.',
+      title: 'Day Hikes from London | Join Hiking Groups | Joinzo',
+      description: 'Discover and join organised day hikes from London with local hiking groups. Surrey Hills, Chilterns, South Downs and more. All abilities welcome on Joinzo.',
       url: 'https://www.joinzo.co.uk/london/day-hikes',
       schema: LONDON_DAY_HIKES_SCHEMA,
     });
