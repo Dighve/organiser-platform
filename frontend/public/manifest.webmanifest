@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "OutMeets",
-  "short_name": "OutMeets",
+  "name": "Joinzo",
+  "short_name": "Joinzo",
   "description": "Connect through outdoor adventures. Join and organize hiking, running, climbing and more.",
   "start_url": "/",
   "display": "standalone",

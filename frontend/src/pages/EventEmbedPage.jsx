@@ -58,7 +58,7 @@ export default function EventEmbedPage() {
             onError={(e) => { e.target.src = DEFAULT_IMAGE }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-          {/* OutMeets branding */}
+          {/* Joinzo branding */}
           <a
             href={window.location.origin}
             target="_blank"
@@ -66,7 +66,7 @@ export default function EventEmbedPage() {
             className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm rounded-full px-2 py-0.5 flex items-center gap-1"
           >
             <img src={`${window.location.origin}/favicon1.svg`} alt="" className="w-3 h-3" />
-            <span className="text-[10px] font-bold text-gray-700">OutMeets</span>
+            <span className="text-[10px] font-bold text-gray-700">Joinzo</span>
           </a>
         </div>
 

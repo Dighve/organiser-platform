@@ -181,7 +181,7 @@ export default function OrganiserAgreementModal({ isOpen, onClose, onAccept, isA
                 <div className="prose prose-sm max-w-none">
                   <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
                     <FileText className="h-5 w-5 text-purple-600" />
-                    OutMeets Organiser Agreement & Terms
+                    Joinzo Organiser Agreement & Terms
                   </h3>
                   
                   <div className="text-sm text-gray-600 mb-4">

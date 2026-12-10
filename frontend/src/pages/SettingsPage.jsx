@@ -140,7 +140,7 @@ export default function SettingsPage() {
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-1">Email Notifications</h2>
                 <p className="text-slate-600 text-sm sm:text-base">
-                  Control which emails OutMeets sends you.
+                  Control which emails Joinzo sends you.
                 </p>
               </div>
 
@@ -196,7 +196,7 @@ export default function SettingsPage() {
           <div className="space-y-2">
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Delete your account</h1>
             <p className="text-slate-600 text-base sm:text-lg">
-              If you delete your OutMeets account you'll need to create a new one to come back. This removes you from all future events and groups, and your past activity will be shown as "Deleted user".
+              If you delete your Joinzo account you'll need to create a new one to come back. This removes you from all future events and groups, and your past activity will be shown as "Deleted user".
             </p>
           </div>
 

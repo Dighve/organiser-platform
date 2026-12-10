@@ -96,7 +96,7 @@ export default function PushNotificationPrompt() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-gray-900 text-sm">
-                Get OutMeets notifications on iOS
+                Get Joinzo notifications on iOS
               </p>
               <p className="text-xs text-gray-500 mt-0.5">
                 Tap the <strong>Share</strong> button in Safari, then <strong>Add to Home Screen</strong>. Once installed, open the app from your home screen to enable notifications.

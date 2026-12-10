@@ -137,7 +137,7 @@ public class EmailService {
         Map<String, Object> emailData = new HashMap<>();
         emailData.put("from", fromEmail);
         emailData.put("to", new String[]{toEmail});
-        emailData.put("subject", "Your Sign-In Code - OutMeets");
+        emailData.put("subject", "Your Sign-In Code - Joinzo");
         emailData.put("html", buildPasscodeEmailContent(code));
 
         HttpEntity<Map<String, Object>> request = new HttpEntity<>(emailData, headers);
@@ -160,7 +160,7 @@ public class EmailService {
         Map<String, Object> emailData = new HashMap<>();
         emailData.put("from", fromEmail);
         emailData.put("to", new String[]{toEmail});
-        emailData.put("subject", "Your Magic Link to Sign In - OutMeets");
+        emailData.put("subject", "Your Magic Link to Sign In - Joinzo");
         emailData.put("html", buildEmailContent(magicLink));
         
         HttpEntity<Map<String, Object>> request = new HttpEntity<>(emailData, headers);
@@ -286,14 +286,14 @@ public class EmailService {
                     <div class="header">
                         <div class="header-content">
                             <div class="emoji">🏔️</div>
-                            <h1>OutMeets</h1>
+                            <h1>Joinzo</h1>
                         </div>
                     </div>
                     <div class="content">
                         <h2 class="title-gradient" style="margin-top: 0; font-size: 24px; font-weight: 700;">Your Sign-In Link is Ready!</h2>
-                        <p style="font-size: 16px; color: #4b5563;">Click the button below to sign in to your OutMeets account. This link will expire in <strong>15 minutes</strong> for security.</p>
+                        <p style="font-size: 16px; color: #4b5563;">Click the button below to sign in to your Joinzo account. This link will expire in <strong>15 minutes</strong> for security.</p>
                         <div style="text-align: center; margin: 35px 0;">
-                            <a href="%s" class="button">Sign In to OutMeets</a>
+                            <a href="%s" class="button">Sign In to Joinzo</a>
                         </div>
                         <p style="color: #6b7280; font-size: 14px; font-weight: 500;">Or copy and paste this link into your browser:</p>
                         <div class="link-text">%s</div>
@@ -395,11 +395,11 @@ public class EmailService {
                 <div class="container">
                     <div class="header">
                         <div class="emoji">🏔️</div>
-                        <h1>OutMeets</h1>
+                        <h1>Joinzo</h1>
                     </div>
                     <div class="content">
                         <h2 class="title-gradient" style="margin-top: 0; font-size: 24px; font-weight: 700;">Your Sign-In Code</h2>
-                        <p style="font-size: 16px; color: #4b5563;">Enter this code in the app to sign in to your OutMeets account. It expires in <strong>10 minutes</strong>.</p>
+                        <p style="font-size: 16px; color: #4b5563;">Enter this code in the app to sign in to your Joinzo account. It expires in <strong>10 minutes</strong>.</p>
                         <div class="code-box">
                             <p style="margin: 0; font-size: 14px; color: #6b7280; font-weight: 600;">YOUR PASSCODE</p>
                             <span class="code">%s</span>
@@ -484,7 +484,7 @@ public class EmailService {
                 <div style="max-width:600px;margin:0 auto;padding:40px 20px;">
                     <div style="text-align:center;margin-bottom:24px;">
                         <div style="font-size:40px;margin-bottom:12px;">🏔️</div>
-                        <h1 style="margin:0;background:linear-gradient(135deg,#9333ea 0%%,#ec4899 50%%,#f97316 100%%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:28px;font-weight:700;">OutMeets</h1>
+                        <h1 style="margin:0;background:linear-gradient(135deg,#9333ea 0%%,#ec4899 50%%,#f97316 100%%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:28px;font-weight:700;">Joinzo</h1>
                     </div>
                     <div style="background:white;border-radius:16px;padding:32px;box-shadow:0 4px 6px rgba(0,0,0,0.08);">
                         <h2 style="margin-top:0;font-size:22px;color:#1f2937;">How was <span style="color:#9333ea;">%s</span>?</h2>
@@ -536,7 +536,7 @@ public class EmailService {
                 <div style="max-width:600px;margin:0 auto;padding:40px 20px;">
                     <div style="text-align:center;margin-bottom:24px;">
                         <div style="font-size:40px;margin-bottom:12px;">🏔️</div>
-                        <h1 style="margin:0;background:linear-gradient(135deg,#9333ea 0%%,#ec4899 50%%,#f97316 100%%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:28px;font-weight:700;">OutMeets</h1>
+                        <h1 style="margin:0;background:linear-gradient(135deg,#9333ea 0%%,#ec4899 50%%,#f97316 100%%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:28px;font-weight:700;">Joinzo</h1>
                     </div>
                     <div style="background:white;border-radius:16px;padding:32px;box-shadow:0 4px 6px rgba(0,0,0,0.08);">
                         <h2 style="margin-top:0;font-size:22px;color:#1f2937;">You're in! 🎉</h2>
@@ -663,7 +663,7 @@ public class EmailService {
                 <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
                     <div style="text-align: center; margin-bottom: 30px;">
                         <div style="font-size: 40px; margin-bottom: 15px;">🏔️</div>
-                        <h1 style="margin: 0; background: linear-gradient(135deg, #9333ea 0%%, #ec4899 50%%, #f97316 100%%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 28px; font-weight: 700;">OutMeets</h1>
+                        <h1 style="margin: 0; background: linear-gradient(135deg, #9333ea 0%%, #ec4899 50%%, #f97316 100%%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 28px; font-weight: 700;">Joinzo</h1>
                     </div>
                     <div style="background: white; border-radius: 16px; padding: 30px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
                         <h2 style="margin-top: 0; font-size: 24px; color: #1f2937;">You've been invited!</h2>

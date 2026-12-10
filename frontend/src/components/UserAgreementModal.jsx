@@ -22,7 +22,7 @@ const KEY_POINTS = [
     icon: Users,
     color: 'text-pink-500',
     bg: 'bg-pink-50',
-    text: 'Events are community-organised — OutMeets is a platform only',
+    text: 'Events are community-organised — Joinzo is a platform only',
   },
   {
     icon: Heart,
@@ -93,7 +93,7 @@ export default function UserAgreementModal({ isOpen, onClose, onAccept }) {
       return response
     },
     onSuccess: async () => {
-      toast.success('✅ Welcome to OutMeets!')
+      toast.success('✅ Welcome to Joinzo!')
       await queryClient.invalidateQueries(['currentMember'])
       setTimeout(() => {
         if (onAccept) onAccept()
@@ -322,7 +322,7 @@ export default function UserAgreementModal({ isOpen, onClose, onAccept }) {
           <div className="flex-shrink-0 flex items-start justify-between gap-4 px-8 py-5 border-b border-gray-100 bg-white">
             <div>
               <h2 className="text-3xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-1">
-                Welcome to OutMeets!
+                Welcome to Joinzo!
               </h2>
               <p className="text-base text-gray-600">Please read and accept our Terms of Service to continue</p>
             </div>
@@ -339,7 +339,7 @@ export default function UserAgreementModal({ isOpen, onClose, onAccept }) {
                 <div>
                   <h3 className="font-bold text-orange-900 mb-2 text-lg">⚠️ Important: Assumption of Risk</h3>
                   <p className="text-sm text-orange-800 leading-relaxed">
-                    <strong>Outdoor activities carry inherent risks including injury or death.</strong> By using OutMeets, you voluntarily participate and assume all risks. Please read the full agreement below.
+                    <strong>Outdoor activities carry inherent risks including injury or death.</strong> By using Joinzo, you voluntarily participate and assume all risks. Please read the full agreement below.
                   </p>
                 </div>
               </div>
@@ -358,7 +358,7 @@ export default function UserAgreementModal({ isOpen, onClose, onAccept }) {
                 <div className="prose prose-sm max-w-none">
                   <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
                     <FileText className="h-5 w-5 text-purple-600" />
-                    OutMeets User Agreement & Terms of Service
+                    Joinzo User Agreement & Terms of Service
                   </h3>
                   
                   <div className="text-sm text-gray-600 mb-4">
