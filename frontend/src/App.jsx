@@ -39,6 +39,7 @@ const MyReviewsPage = lazy(() => import('./pages/MyReviewsPage'))
 const LondonDayHikesPage = lazy(() => import('./pages/LondonDayHikesPage'))
 const EventEmbedPage = lazy(() => import('./pages/EventEmbedPage'))
 const OfflineSavedEventsPage = lazy(() => import('./pages/OfflineSavedEventsPage'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
 
 // Loading fallback component
 function PageLoader() {
@@ -87,6 +88,7 @@ const PAGE_NAMES = {
   '/london/day-hikes': 'London Day Hikes',
   '/hiking-grade-faq': 'Hiking Grade FAQ',
   '/pace-faq': 'Pace FAQ',
+  '/about': 'About',
   '/auth/verify': 'Verify Magic Link',
 }
 
@@ -283,6 +285,11 @@ function App() {
         <Route path="pace-faq" element={
           <Suspense fallback={<PageLoader />}>
             <PaceFAQPage />
+          </Suspense>
+        } />
+        <Route path="about" element={
+          <Suspense fallback={<PageLoader />}>
+            <AboutPage />
           </Suspense>
         } />
         <Route path="groups/:id" element={
