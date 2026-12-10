@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Joinzo",
   "short_name": "Joinzo",
-  "description": "Connect through outdoor adventures. Join and organize hiking, running, climbing and more.",
+  "description": "The event creation platform. Join and organize hiking, running, climbing and more.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
