@@ -1,13 +1,22 @@
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Mountain range with gradient colors -->
-  <polygon points="2,44 14,24 24,44" fill="#FBBF24" opacity="0.95" />
-  <polygon points="14,44 26,18 38,44" fill="#F59E0B" opacity="0.95" />
-  <polygon points="26,44 36,28 46,44" fill="#FDE68A" opacity="0.9" />
-  
-  <!-- Hiker figure -->
-  <circle cx="32" cy="32" r="3" fill="white" opacity="0.98" />
-  <rect x="31" y="35" width="2" height="7" rx="1" fill="white" opacity="0.98" />
-  <rect x="30" y="40" width="1.5" height="6" rx="0.75" fill="white" opacity="0.98" transform="rotate(-20 30 40)" />
-  <rect x="33" y="40" width="1.5" height="6" rx="0.75" fill="white" opacity="0.98" transform="rotate(20 33 40)" />
-  <rect x="32.5" y="36" width="1" height="6" rx="0.5" fill="white" opacity="0.98" transform="rotate(-30 32.5 36)" />
+  <defs>
+    <linearGradient id="joinzoGradient" x1="4" y1="40" x2="44" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9333EA" />
+      <stop offset="0.5" stop-color="#EC4899" />
+      <stop offset="1" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+
+  <!-- Joining lines: three people connecting at a shared meeting point -->
+  <path d="M24 27 L24 9" stroke="url(#joinzoGradient)" stroke-width="3" stroke-linecap="round" />
+  <path d="M24 27 L9 37" stroke="url(#joinzoGradient)" stroke-width="3" stroke-linecap="round" />
+  <path d="M24 27 L39 37" stroke="url(#joinzoGradient)" stroke-width="3" stroke-linecap="round" />
+
+  <!-- People (nodes) -->
+  <circle cx="24" cy="9" r="4.2" fill="url(#joinzoGradient)" />
+  <circle cx="9" cy="37" r="4.2" fill="url(#joinzoGradient)" />
+  <circle cx="39" cy="37" r="4.2" fill="url(#joinzoGradient)" />
+
+  <!-- Meeting point -->
+  <circle cx="24" cy="27" r="5.4" fill="url(#joinzoGradient)" />
 </svg>
