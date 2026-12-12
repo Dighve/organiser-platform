@@ -25,7 +25,7 @@ export default function CreateGroupPage() {
   const queryClient = useQueryClient()  // React Query cache
 
   // Anyone creating a group must have accepted the organiser agreement first
-  const { data: memberData, isLoading: memberLoading } = useQuery({
+  const { data: memberData, isLoading: memberLoading, isError: memberError, refetch: refetchMember } = useQuery({
     queryKey: ['currentMember'],
     queryFn: () => membersAPI.getCurrentMember().then(res => res.data),
     enabled: isAuthenticated,
@@ -164,6 +164,27 @@ export default function CreateGroupPage() {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-purple-50/30 to-pink-50/30 flex items-center justify-center px-4">
         <Loader2 className="h-8 w-8 text-purple-600 animate-spin" />
+      </div>
+    )
+  }
+
+  // ============================================================
+  // ERROR LOADING MEMBER DATA
+  // ============================================================
+  if (memberError) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-purple-50/30 to-pink-50/30 flex items-center justify-center px-4">
+        <div className="text-center max-w-md mx-auto">
+          <div className="text-6xl mb-4">😕</div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Unable to Load Your Account</h2>
+          <p className="text-gray-600 mb-6">There was an error checking your organiser status. Please try again.</p>
+          <button
+            onClick={() => refetchMember()}
+            className="py-3 px-8 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all transform hover:scale-105"
+          >
+            Try Again
+          </button>
+        </div>
       </div>
     )
   }
