@@ -554,14 +554,9 @@ export default function CreateEventPage() {
       queryClient.invalidateQueries(['groupEvents', groupId])
       queryClient.invalidateQueries(['events'])
       toast.success('🎉 Event created successfully!')
-      
-      if (groupId) {
-        // If created from group page, go back to group
-        navigate(`/groups/${groupId}`)
-      } else {
-        // Navigate to the event detail page
-        navigate(`/events/${eventId}`)
-      }
+
+      // Always go to the event itself, not back to the group
+      navigate(`/events/${eventId}`)
     } catch (error) {
       console.error('Error creating event:', error)
       toast.error('Failed to create event. Please try again.')
