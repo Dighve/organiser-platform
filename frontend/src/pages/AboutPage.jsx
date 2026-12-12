@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarPlus, Users, MessageCircle, Share2, Mountain, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Users, Repeat, CalendarPlus, MessageCircle, Mountain } from 'lucide-react'
 import { useSmartBack } from '../hooks/useSmartBack'
 
 export default function AboutPage() {
@@ -21,55 +21,50 @@ export default function AboutPage() {
               About Joinzo
             </h1>
             <p className="text-gray-600 text-xs sm:text-lg">
-              The event creation platform
+              Find where you belong.
             </p>
           </div>
         </div>
 
-        {/* Simple by design */}
+        {/* What Joinzo is */}
         <div className="bg-white rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6 shadow-lg border-2 border-purple-100">
           <h2 className="text-base sm:text-2xl font-bold text-gray-900 mb-3 flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 sm:h-6 sm:w-6 text-purple-600" />
-            Simple by design
+            <Users className="h-4 w-4 sm:h-6 sm:w-6 text-purple-600" />
+            A home for your group, not just your next event
           </h2>
           <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-            Joinzo is standalone and focused on one job: event creation. No social feed, no heavy profile
-            to fill out, and we don't track your activity the way social media platforms do. Just a simple
-            way to create an event and manage the people coming to it — nothing else.
+            Most platforms sell tickets to a single event. Joinzo is built around the group itself — the
+            same people, meeting again and again, for years. Events are the heartbeat that keeps a group
+            alive, but the group is the product: its members, its hosts, its calendar, and its history.
           </p>
         </div>
 
-        {/* What we do */}
+        {/* What you get */}
         <div className="bg-white rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6 shadow-lg border-2 border-purple-100">
           <h2 className="text-base sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">
-            What Joinzo does
+            What you get
           </h2>
-          <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4">
-            Joinzo handles the logistics of running an event, so organisers can focus on the event itself.
-            Create it, publish it, and manage who's coming — all in one place. Start a group and members
-            can stick around for the long run, joining future events without signing up from scratch each time.
-          </p>
 
           <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="flex flex-col items-start gap-2 p-3 sm:p-4 rounded-xl bg-purple-50">
-              <CalendarPlus className="h-5 w-5 sm:h-6 sm:w-6 text-purple-600" />
-              <p className="font-semibold text-gray-900 text-sm sm:text-base">Create</p>
-              <p className="text-gray-600 text-xs sm:text-sm">Set the details once and publish an event in minutes.</p>
+              <Repeat className="h-5 w-5 sm:h-6 sm:w-6 text-purple-600" />
+              <p className="font-semibold text-gray-900 text-sm sm:text-base">The same faces, every week</p>
+              <p className="text-gray-600 text-xs sm:text-sm">Your profile shows which groups you belong to and how often you turn up — a reason to come back next week, not just a one-off ticket.</p>
             </div>
             <div className="flex flex-col items-start gap-2 p-3 sm:p-4 rounded-xl bg-pink-50">
-              <Users className="h-5 w-5 sm:h-6 sm:w-6 text-pink-600" />
-              <p className="font-semibold text-gray-900 text-sm sm:text-base">Manage</p>
-              <p className="text-gray-600 text-xs sm:text-sm">Track who's joined, waitlists, and attendance in real time — plus long-term group membership for repeat events.</p>
+              <CalendarPlus className="h-5 w-5 sm:h-6 sm:w-6 text-pink-600" />
+              <p className="font-semibold text-gray-900 text-sm sm:text-base">Everything in one place</p>
+              <p className="text-gray-600 text-xs sm:text-sm">Members, roles, a calendar of meetups, and attendance — without stitching together WhatsApp, spreadsheets, and ticketing tools.</p>
             </div>
             <div className="flex flex-col items-start gap-2 p-3 sm:p-4 rounded-xl bg-orange-50">
-              <Share2 className="h-5 w-5 sm:h-6 sm:w-6 text-orange-600" />
-              <p className="font-semibold text-gray-900 text-sm sm:text-base">Share</p>
-              <p className="text-gray-600 text-xs sm:text-sm">Generate a ready-to-post flyer for your event in one tap.</p>
+              <Users className="h-5 w-5 sm:h-6 sm:w-6 text-orange-600" />
+              <p className="font-semibold text-gray-900 text-sm sm:text-base">A group that outlives one organiser</p>
+              <p className="text-gray-600 text-xs sm:text-sm">Bring in co-hosts to share the load, so the group keeps running even when one person can't make it.</p>
             </div>
             <div className="flex flex-col items-start gap-2 p-3 sm:p-4 rounded-xl bg-purple-50">
               <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6 text-purple-600" />
-              <p className="font-semibold text-gray-900 text-sm sm:text-base">Stay flexible</p>
-              <p className="text-gray-600 text-xs sm:text-sm">Keep talking to your group however you already do — WhatsApp, Telegram, email, wherever works.</p>
+              <p className="font-semibold text-gray-900 text-sm sm:text-base">Talk to your group</p>
+              <p className="text-gray-600 text-xs sm:text-sm">Comments on every meetup, and contact numbers to reach members directly — no need for a separate chat app.</p>
             </div>
           </div>
         </div>
@@ -81,8 +76,8 @@ export default function AboutPage() {
             Where we started
           </h2>
           <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-            Joinzo began with day hikes from London — connecting people with organised group hikes to the
-            Surrey Hills, Chilterns, South Downs, and beyond. That's still what you'll find here today.
+            Joinzo started with hiking and outdoor groups in London — the ones that meet most weekends, year
+            after year, often run on Meetup today. That's where we're going deep before we go wide.
           </p>
         </div>
       </div>

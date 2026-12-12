@@ -457,7 +457,7 @@ export default function Layout() {
               <img src="/favicon1.svg" alt="Joinzo" className="w-8 h-8 opacity-90" />
               <div>
                 <span className="text-white font-bold text-lg">Joinzo</span>
-                <p className="text-xs text-gray-500 mt-0.5">The event creation platform</p>
+                <p className="text-xs text-gray-500 mt-0.5">Find where you belong.</p>
               </div>
             </div>
 

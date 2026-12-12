@@ -130,7 +130,7 @@ async function buildFlyer(event, formatKey) {
   ctx.fillText('Joinzo', width / 2, HEADER_H * 0.58)
   ctx.font = `${isStory ? 28 : 25}px Arial, sans-serif`
   ctx.fillStyle = 'rgba(255,255,255,0.78)'
-  ctx.fillText('The event creation platform', width / 2, HEADER_H * 0.84)
+  ctx.fillText('The same faces, every week.', width / 2, HEADER_H * 0.84)
 
   // 4 ── Dark overlay over bottom of image → content area
   const CONTENT_Y = HEADER_H + IMAGE_H
