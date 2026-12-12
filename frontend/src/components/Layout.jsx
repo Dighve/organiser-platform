@@ -457,12 +457,13 @@ export default function Layout() {
               <img src="/favicon1.svg" alt="Joinzo" className="w-8 h-8 opacity-90" />
               <div>
                 <span className="text-white font-bold text-lg">Joinzo</span>
-                <p className="text-xs text-gray-500 mt-0.5">Connecting outdoor communities</p>
+                <p className="text-xs text-gray-500 mt-0.5">Find where you belong.</p>
               </div>
             </div>
 
             {/* Links */}
-            <nav className="flex items-center gap-8 text-sm">
+            <nav className="flex flex-col items-center gap-2 text-sm">
+              <Link to="/about" className="hover:text-white transition-colors">About Us</Link>
               <a href="mailto:support@joinzo.co.uk" className="hover:text-white transition-colors">support@joinzo.co.uk</a>
             </nav>
 

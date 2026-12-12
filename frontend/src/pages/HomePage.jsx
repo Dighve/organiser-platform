@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Search, Lock, Star, X } from 'lucide-react'
+import { Search, Star, X, Users } from 'lucide-react'
 import { groupsAPI, eventsAPI, featureFlagsAPI, reviewsAPI } from '../lib/api'
 import { useAuthStore } from '../store/authStore'
 import LoginModal from '../components/LoginModal'
@@ -30,7 +30,7 @@ export default function HomePage() {
   // HOOKS & ROUTING
   // ============================================================
   const navigate = useNavigate()
-  const { isAuthenticated, user } = useAuthStore()  // Global auth state
+  const { isAuthenticated, user, setReturnUrl, clearReturnUrl } = useAuthStore()  // Global auth state
   const queryClient = useQueryClient()
   
   // ============================================================
@@ -39,6 +39,20 @@ export default function HomePage() {
   const [activeGroupTab, setActiveGroupTab] = useState('member')  // Tab selection: 'member' or 'organiser'
   const [hasInitializedTab, setHasInitializedTab] = useState(false)  // Track if tab has been auto-selected
   const [loginModalOpen, setLoginModalOpen] = useState(false)  // Login modal state
+
+  // Logged-out visitors land on /groups/create after signing in
+  const handleCreateGroupClick = () => {
+    setReturnUrl('/groups/create')
+    setLoginModalOpen(true)
+  }
+
+  // Plain sign-in has no destination of its own - clear any stale returnUrl
+  // left over from a previous "Create a Group" click so the modal doesn't
+  // show the wrong title or redirect somewhere unintended after login
+  const handleSignInClick = () => {
+    clearReturnUrl()
+    setLoginModalOpen(true)
+  }
   const [optimisticallyDismissed, setOptimisticallyDismissed] = useState([])
   const [isOnline, setIsOnline] = useState(navigator.onLine)
   const [offlineBundleChecked, setOfflineBundleChecked] = useState(navigator.onLine)
@@ -321,19 +335,25 @@ export default function HomePage() {
             </button>
           </div>
           
-          {/* Login prompt for non-authenticated users - Hidden on mobile (fixed bottom button shows instead) */}
+          {/* Guest prompt for non-authenticated users - Hidden on mobile (fixed bottom bar shows instead) */}
           {!isAuthenticated ? (
             <div className="hidden md:block bg-white/80 backdrop-blur-sm rounded-2xl p-8 text-center border-2 border-dashed border-purple-300 shadow-lg">
               <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full flex items-center justify-center">
-                <Lock className="w-8 h-8 text-purple-600" />
+                <Users className="w-8 h-8 text-purple-600" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Login to See Your Groups</h3>
-              <p className="text-sm text-gray-600 mb-4">Join groups and connect with outdoor enthusiasts</p>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Start or Join a Group</h3>
+              <p className="text-sm text-gray-600 mb-4">Run a recurring group, or find one that meets again and again.</p>
               <button
-                onClick={() => setLoginModalOpen(true)}
-                className="px-6 py-2.5 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all transform hover:scale-105"
+                onClick={handleCreateGroupClick}
+                className="w-full px-6 py-2.5 bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all transform hover:scale-105 mb-3"
               >
-                Login Now
+                Create a Group
+              </button>
+              <button
+                onClick={handleSignInClick}
+                className="text-sm font-semibold text-purple-600 hover:text-pink-600 transition-colors"
+              >
+                Login to browse groups
               </button>
             </div>
           ) : (
@@ -809,23 +829,27 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Mobile Fixed Login Button - Only show on mobile for unauthenticated users */}
+      {/* Mobile Fixed Guest Bar - Only show on mobile for unauthenticated users */}
       {!isAuthenticated && (
         <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden">
           {/* Overlay backdrop */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-black/10 to-transparent pointer-events-none" />
-          {/* Login button */}
+          {/* Sign In + Create a Group buttons */}
           <div className="relative bg-white/95 backdrop-blur-md border-t border-gray-200/50 px-4 py-4 safe-area-pb">
-            <button
-              onClick={() => setLoginModalOpen(true)}
-              className="w-full py-4 px-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-2xl hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 transform active:scale-95 flex items-center justify-center gap-3 text-lg"
-            >
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-              Sign in
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full animate-pulse" />
-            </button>
+            <div className="flex gap-3">
+              <button
+                onClick={handleSignInClick}
+                className="flex-1 py-4 px-4 bg-white border-2 border-purple-600 text-purple-700 font-bold rounded-2xl hover:bg-purple-50 transition-all duration-300 transform active:scale-95 flex items-center justify-center text-base"
+              >
+                Sign In
+              </button>
+              <button
+                onClick={handleCreateGroupClick}
+                className="flex-1 py-4 px-4 bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white font-bold rounded-2xl hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 transform active:scale-95 flex items-center justify-center text-base"
+              >
+                Create a Group
+              </button>
+            </div>
           </div>
         </div>
       )}
