@@ -352,7 +352,7 @@ export default function LoginModal({ isOpen, onClose, onSuccess }) {
               <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-gray-300 sm:hidden" />
 
               <h2 className="text-center text-xl sm:text-3xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Sign in to join
+                {returnUrl?.startsWith('/groups/create') ? 'Sign in to create your group' : 'Sign in to join'}
               </h2>
               <p className="mt-2 text-center text-xs sm:text-sm text-gray-600 px-2">
                 {showEmailAuth ? '🔐 No password needed! We\'ll send you a secure magic link.' : '⚡ Quick and secure sign-in'}
