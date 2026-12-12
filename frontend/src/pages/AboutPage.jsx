@@ -49,7 +49,7 @@ export default function AboutPage() {
             <div className="flex flex-col items-start gap-2 p-3 sm:p-4 rounded-xl bg-purple-50">
               <Repeat className="h-5 w-5 sm:h-6 sm:w-6 text-purple-600" />
               <p className="font-semibold text-gray-900 text-sm sm:text-base">The same faces, every week</p>
-              <p className="text-gray-600 text-xs sm:text-sm">Your profile shows which groups you belong to and how often you turn up — a reason to come back next week, not just a one-off ticket.</p>
+              <p className="text-gray-600 text-xs sm:text-sm">Check your Event History and see every group you've joined in My Groups — a reason to come back next week, not just a one-off ticket.</p>
             </div>
             <div className="flex flex-col items-start gap-2 p-3 sm:p-4 rounded-xl bg-pink-50">
               <CalendarPlus className="h-5 w-5 sm:h-6 sm:w-6 text-pink-600" />
