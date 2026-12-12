@@ -6,9 +6,10 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query'
 import { groupsAPI, membersAPI } from '../lib/api'
 import { useAuthStore } from '../store/authStore'
-import { ArrowLeft, Upload } from 'lucide-react'
+import { ArrowLeft, Loader2, Upload } from 'lucide-react'
 import GooglePlacesAutocomplete from '../components/GooglePlacesAutocomplete'
 import ImageUpload from '../components/ImageUpload'
+import OrganiserAgreementModal from '../components/OrganiserAgreementModal'
 import { useFeatureFlags } from '../contexts/FeatureFlagContext'
 
 // ============================================================
@@ -22,6 +23,13 @@ export default function CreateGroupPage() {
   const { isAuthenticated } = useAuthStore()  // Global auth state
   const { isGroupLocationEnabled, isGoogleMapsEnabled } = useFeatureFlags()
   const queryClient = useQueryClient()  // React Query cache
+
+  // Anyone creating a group must have accepted the organiser agreement first
+  const { data: memberData, isLoading: memberLoading } = useQuery({
+    queryKey: ['currentMember'],
+    queryFn: () => membersAPI.getCurrentMember().then(res => res.data),
+    enabled: isAuthenticated,
+  })
   
   // ============================================================
   // LOCAL STATE
@@ -148,7 +156,34 @@ export default function CreateGroupPage() {
       </div>
     )
   }
-  
+
+  // ============================================================
+  // LOADING MEMBER DATA
+  // ============================================================
+  if (memberLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-purple-50/30 to-pink-50/30 flex items-center justify-center px-4">
+        <Loader2 className="h-8 w-8 text-purple-600 animate-spin" />
+      </div>
+    )
+  }
+
+  // ============================================================
+  // NOT YET AN ORGANISER - gate behind the organiser agreement
+  // ============================================================
+  if (!memberData?.hasOrganiserRole) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-purple-50/30 to-pink-50/30 flex items-center justify-center px-4">
+        <OrganiserAgreementModal
+          isOpen={true}
+          onClose={() => navigate('/')}
+          onAccept={() => {}}
+          isAlreadyOrganiser={false}
+        />
+      </div>
+    )
+  }
+
   // ============================================================
   // MAIN RENDER
   // ============================================================
